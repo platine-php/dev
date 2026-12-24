@@ -78,9 +78,11 @@ class PlatineTestCaseTest extends TestCase
 
         $o = new GetPrivateProtectedAttributeTestClass();
         $name = $p->runPrivateProtectedMethod($o, 'privateMethod');
+        $nameStatic = $p->runPrivateProtectedMethod($o, 'staticPrivateMethod');
         $value = $p->runPrivateProtectedMethod($o, 'protectedMethod', [2]);
 
         $this->assertEquals('foo', $name);
+        $this->assertEquals('foo_static', $nameStatic);
         $this->assertEquals(246, $value);
     }
 

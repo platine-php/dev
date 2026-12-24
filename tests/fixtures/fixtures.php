@@ -50,6 +50,7 @@ class GetPrivateProtectedAttributeTestClass
      * @var string
      */
     private string $name = 'foo';
+    private static string $nameStatic = 'foo_static';
     protected int $value = 123;
 
     /**
@@ -59,6 +60,15 @@ class GetPrivateProtectedAttributeTestClass
     private function privateMethod(): string
     {
         return $this->name;
+    }
+
+    /**
+     *
+     * @return string
+     */
+    private static function staticPrivateMethod(): string
+    {
+        return self::$nameStatic;
     }
 
     /**

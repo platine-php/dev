@@ -169,6 +169,9 @@ class PlatineTestCase extends TestCase
         if (PHP_VERSION_ID < 80100) {
             $reflectionMethod->setAccessible(true);
         }
+        if ($reflectionMethod->isStatic()) {
+            $object = null;
+        }
         return $reflectionMethod->invokeArgs($object, $args);
     }
 
